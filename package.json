@@ -1,0 +1,72 @@
+{
+  "name": "doc-cleanup",
+  "displayName": "Doc Cleanup",
+  "description": "Cleanup documents using configurable regex replace rules to remove noise before comparing files.",
+  "version": "0.0.1",
+  "license": "MIT",
+  "publisher": "sakinis",
+  "repository": "https://github.com/tuscias/doc-cleanup-vscode",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "docCleanup.cleanupDocument",
+        "title": "Doc Cleanup: Clean Active Document"
+      },
+      {
+        "command": "docCleanup.configureRules",
+        "title": "Doc Cleanup: Configure Rules"
+      }
+    ],
+    "configuration": {
+      "title": "Doc Cleanup",
+      "properties": {
+        "docCleanup.rules": {
+          "type": "array",
+          "default": [],
+          "description": "List of regex replace rules. Each rule requires a pattern and replacement. Flags are optional and will always include 'g'.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string",
+                "description": "Optional short note about what the rule normalizes."
+              },
+              "pattern": {
+                "type": "string",
+                "description": "Regex pattern string. Do not include leading/trailing slashes."
+              },
+              "replacement": {
+                "type": "string",
+                "description": "Replacement string that will be used for each match."
+              },
+              "flags": {
+                "type": "string",
+                "description": "Regex flags. 'g' is added automatically if missing."
+              }
+            },
+            "required": [
+              "pattern",
+              "replacement"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.4",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.6.3"
+  }
+}

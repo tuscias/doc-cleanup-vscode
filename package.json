@@ -2,7 +2,7 @@
   "name": "doc-cleanup",
   "displayName": "Doc Cleanup",
   "description": "Cleanup documents using configurable regex replace rules to remove noise before comparing files.",
-  "version": "0.0.1",
+  "version": "0.0.3",
   "license": "MIT",
   "publisher": "sakinis",
   "repository": "https://github.com/tuscias/doc-cleanup-vscode",
@@ -27,33 +27,51 @@
     "configuration": {
       "title": "Doc Cleanup",
       "properties": {
-        "docCleanup.rules": {
+        "docCleanup.ruleGroups": {
           "type": "array",
           "default": [],
-          "description": "List of regex replace rules. Each rule requires a pattern and replacement. Flags are optional and will always include 'g'.",
+          "description": "Groups of regex replace rules. Each group can be applied independently when cleaning documents.",
           "items": {
             "type": "object",
             "properties": {
-              "description": {
+              "name": {
                 "type": "string",
-                "description": "Optional short note about what the rule normalizes."
+                "description": "Name of the rule group (e.g., 'JSON Files', 'Markdown', 'Logs')."
               },
-              "pattern": {
-                "type": "string",
-                "description": "Regex pattern string. Do not include leading/trailing slashes."
-              },
-              "replacement": {
-                "type": "string",
-                "description": "Replacement string that will be used for each match."
-              },
-              "flags": {
-                "type": "string",
-                "description": "Regex flags. 'g' is added automatically if missing."
+              "rules": {
+                "type": "array",
+                "description": "List of regex replace rules in this group.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "description": {
+                      "type": "string",
+                      "description": "Optional short note about what the rule normalizes."
+                    },
+                    "pattern": {
+                      "type": "string",
+                      "description": "Regex pattern string. Do not include leading/trailing slashes."
+                    },
+                    "replacement": {
+                      "type": "string",
+                      "description": "Replacement string that will be used for each match."
+                    },
+                    "flags": {
+                      "type": "string",
+                      "description": "Regex flags. 'g' is added automatically if missing."
+                    }
+                  },
+                  "required": [
+                    "pattern",
+                    "replacement"
+                  ],
+                  "additionalProperties": false
+                }
               }
             },
             "required": [
-              "pattern",
-              "replacement"
+              "name",
+              "rules"
             ],
             "additionalProperties": false
           }
@@ -62,11 +80,15 @@
     }
   },
   "scripts": {
-    "compile": "tsc -p ./"
+    "compile": "tsc -p ./",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package": "npm run compile && npx @vscode/vsce package"
   },
   "devDependencies": {
     "@types/node": "^22.9.4",
     "@types/vscode": "^1.80.0",
-    "typescript": "^5.6.3"
+    "typescript": "^5.6.3",
+    "vitest": "^4.0.18"
   }
 }
